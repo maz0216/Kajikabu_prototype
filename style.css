@@ -1,0 +1,241 @@
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    background: #f4f5f7;
+    color: #333;
+  }
+  
+  #app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* ヘッダー */
+  
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #1f2937;
+    color: #fff;
+  }
+  
+  .app-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .kaji-score-box {
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  
+  /* 画面共通 */
+  
+  .screen {
+    display: none;
+    flex: 1;
+  }
+  
+  .screen.active {
+    display: block;
+  }
+  
+  .screen-inner {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 16px;
+  }
+  
+  /* プロジェクト一覧 */
+  
+  h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  
+  .new-project-box {
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  }
+  
+  .new-project-box label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  
+  .new-project-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  
+  #newProjectName {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+  }
+  
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #2563eb;
+    color: #fff;
+    transition: transform 0.05s ease, box-shadow 0.05s ease,
+      background-color 0.1s ease;
+  }
+  
+  button:hover:not(:disabled) {
+    background: #1d4ed8;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35);
+    transform: translateY(-1px);
+  }
+  
+  button:disabled {
+    cursor: default;
+    background: #94a3b8;
+    box-shadow: none;
+    transform: none;
+  }
+  
+  .project-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  }
+  
+  .project-item-main {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .project-name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  
+  .project-stats {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  
+  .project-open-btn {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  
+  .helper-text {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #64748b;
+  }
+  
+  /* プロジェクト詳細 */
+  
+  .back-btn {
+    background: #475569;
+    margin-bottom: 10px;
+  }
+  
+  .stages-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  
+  .stage-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .stage-card h3 {
+    margin: 0;
+    font-size: 15px;
+  }
+  
+  .stage-desc {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+  }
+  
+  .stage-complete-btn {
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+  
+  .stage-status {
+    margin: 0;
+    font-size: 12px;
+    color: #0f172a;
+  }
+  
+  .stage-status.completed {
+    color: #16a34a;
+  }
+  
+  .stage-status.pending {
+    color: #64748b;
+  }
+  
+  .detail-footer {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #475569;
+  }
+  
+  /* スマホ向け調整 */
+  
+  @media (max-width: 600px) {
+    .screen-inner {
+      padding: 12px;
+    }
+  
+    .app-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+  
+    .kaji-score-box {
+      align-self: flex-end;
+    }
+  }
+  

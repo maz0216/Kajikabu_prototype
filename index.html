@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>カジ社ダッシュボード（簡易MVP）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="app-title">カジ社ダッシュボード（MVP）</div>
+      <div class="kaji-score-box">
+        カジ価：<span id="kajiScore">0</span> pt
+      </div>
+    </header>
+
+    <!-- 画面1：プロジェクト一覧 -->
+    <main id="projectListScreen" class="screen active">
+      <section class="screen-inner">
+        <h2>プロジェクト一覧</h2>
+
+        <div class="new-project-box">
+          <label for="newProjectName">新規プロジェクト名</label>
+          <div class="new-project-input-row">
+            <input
+              type="text"
+              id="newProjectName"
+              placeholder="例）洗濯ルーティン改善"
+            />
+            <button id="addProjectBtn">追加</button>
+          </div>
+        </div>
+
+        <ul id="projectList" class="project-list">
+          <!-- JSで挿入 -->
+        </ul>
+
+        <p class="helper-text">
+          プロジェクト名をクリックすると、<br>
+          「計画 → 実行 → 定着」のステップ管理画面に移動します。
+        </p>
+      </section>
+    </main>
+
+    <!-- 画面2：プロジェクト詳細 -->
+    <main id="projectDetailScreen" class="screen">
+      <section class="screen-inner">
+        <button id="backToListBtn" class="back-btn">← 一覧に戻る</button>
+
+        <h2 id="detailProjectTitle">プロジェクト詳細</h2>
+
+        <div class="stages-container">
+          <div class="stage-card">
+            <h3>① 計画</h3>
+            <p class="stage-desc">
+              何を・いつ・どのくらいの頻度で行うか、ざっくり決めたら「完了」。
+            </p>
+            <button
+              class="stage-complete-btn"
+              data-stage-key="plan"
+            >
+              計画を完了
+            </button>
+            <p class="stage-status" data-stage-status="plan"></p>
+          </div>
+
+          <div class="stage-card">
+            <h3>② 実行</h3>
+            <p class="stage-desc">
+              決めた内容で1〜数回やってみて、「とりあえず動き出した」ら完了。
+            </p>
+            <button
+              class="stage-complete-btn"
+              data-stage-key="do"
+            >
+              実行を完了
+            </button>
+            <p class="stage-status" data-stage-status="do"></p>
+          </div>
+
+          <div class="stage-card">
+            <h3>③ 定着</h3>
+            <p class="stage-desc">
+              数日〜数週間、ほぼ予定通り続いたら完了。  
+              MVPなので自己申告でOK。
+            </p>
+            <button
+              class="stage-complete-btn"
+              data-stage-key="settle"
+            >
+              定着を完了
+            </button>
+            <p class="stage-status" data-stage-status="settle"></p>
+          </div>
+        </div>
+
+        <div class="detail-footer">
+          <p>
+            各ステップを初めて完了すると、<strong>カジ価 +1pt</strong> 加算されます。
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
